@@ -1,0 +1,245 @@
+/* ==========================================
+   TodoMaster - Theme Styles
+========================================== */
+
+/* Smooth theme transition */
+
+body,
+.sidebar,
+.card,
+.task-card,
+.progress-section,
+.search-box,
+.modal-content,
+.primary-btn,
+.nav-btn,
+input,
+textarea,
+select{
+
+    transition:
+        background-color .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease;
+
+}
+
+/* ==========================================
+   Dark Theme
+========================================== */
+
+body.dark{
+
+    --bg:#0f172a;
+
+    --surface:#1e293b;
+
+    --text:#f8fafc;
+
+    --text-light:#94a3b8;
+
+    --border:#334155;
+
+    --shadow:
+        0 15px 35px rgba(0,0,0,.45);
+
+    background:var(--bg);
+
+    color:var(--text);
+
+}
+
+/* Sidebar */
+
+body.dark .sidebar{
+
+    background:#162033;
+
+    border-right:1px solid var(--border);
+
+}
+
+/* Cards */
+
+body.dark .card,
+body.dark .task-card,
+body.dark .progress-section,
+body.dark .search-box,
+body.dark .modal-content{
+
+    background:var(--surface);
+
+}
+
+/* Inputs */
+
+body.dark input,
+body.dark textarea,
+body.dark select{
+
+    background:#263244;
+
+    color:var(--text);
+
+    border-color:var(--border);
+
+}
+
+body.dark input::placeholder,
+body.dark textarea::placeholder{
+
+    color:#8fa3bd;
+
+}
+
+/* Modal Close */
+
+body.dark .modal-header button{
+
+    background:#334155;
+
+    color:white;
+
+}
+
+/* Navigation */
+
+body.dark .nav-btn{
+
+    color:var(--text);
+
+}
+
+body.dark .nav-btn:hover{
+
+    background:#293548;
+
+}
+
+body.dark .nav-btn.active{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+/* Filter */
+
+body.dark #filterSelect{
+
+    background:#263244;
+
+    color:white;
+
+}
+
+/* Empty State */
+
+body.dark .empty-state{
+
+    background:var(--surface);
+
+}
+
+body.dark .empty-state i{
+
+    color:#64748b;
+
+}
+
+/* Progress */
+
+body.dark .progress-bar{
+
+    background:#334155;
+
+}
+
+/* Scrollbar */
+
+body.dark ::-webkit-scrollbar-track{
+
+    background:#162033;
+
+}
+
+body.dark ::-webkit-scrollbar-thumb{
+
+    background:#475569;
+
+}
+
+body.dark ::-webkit-scrollbar-thumb:hover{
+
+    background:#64748b;
+
+}
+
+/* Tags */
+
+body.dark .tag.category{
+
+    background:#3730a3;
+
+    color:#eef2ff;
+
+}
+
+body.dark .tag.date{
+
+    background:#334155;
+
+    color:#e2e8f0;
+
+}
+
+/* Modal Background */
+
+body.dark .modal{
+
+    background:rgba(0,0,0,.7);
+
+}
+
+/* Search Icon */
+
+body.dark .search-box i{
+
+    color:#94a3b8;
+
+}
+
+/* Floating Button */
+
+body.dark .floating-btn{
+
+    box-shadow:
+        0 20px 40px rgba(99,102,241,.45);
+
+}
+
+/* Toast */
+
+body.dark .toast{
+
+    background:#111827;
+
+}
+
+/* Dashboard Numbers */
+
+body.dark .card span{
+
+    color:#818cf8;
+
+}
+
+/* Header */
+
+body.dark .header p{
+
+    color:var(--text-light);
+
+}

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TodoMaster</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet"
+          href="css/style.css">
+
+    <link rel="stylesheet"
+          href="css/themes.css">
+
+    <link rel="stylesheet"
+          href="css/animations.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= Sidebar ================= -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <i class="fa-solid fa-list-check"></i>
+
+            <h2>TodoMaster</h2>
+
+        </div>
+
+        <nav>
+
+            <button class="nav-btn active">
+
+                <i class="fa-solid fa-border-all"></i>
+
+                Dashboard
+
+            </button>
+
+	    <button class="nav-btn active" data-view="all">
+    <i class="fa-solid fa-border-all"></i>
+    All Tasks
+</button>
+
+<button class="nav-btn" data-view="important">
+    <i class="fa-solid fa-star"></i>
+    Important
+</button>
+
+<button class="nav-btn" data-view="today">
+    <i class="fa-solid fa-calendar-day"></i>
+    Today
+</button>
+
+<button class="nav-btn" data-view="completed">
+    <i class="fa-solid fa-check"></i>
+    Completed
+</button>
+
+                    </nav>
+
+        <div class="theme-switch">
+
+            <span>
+
+                Dark Mode
+
+            </span>
+
+            <label class="switch">
+
+                <input type="checkbox"
+                       id="themeToggle">
+
+                <span class="slider"></span>
+
+            </label>
+
+        </div>
+
+    </aside>
+
+    <!-- ================= Main ================= -->
+
+    <main class="content">
+
+        <!-- Header -->
+
+        <header class="header">
+
+            <div>
+
+                <h1>
+
+                    Welcome Back 👋
+
+                </h1>
+
+                <p>
+
+                    Stay productive today.
+
+                </p>
+
+            </div>
+
+            <button id="addTaskTop"
+                    class="primary-btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                New Task
+
+            </button>
+
+        </header>
+
+        <!-- Dashboard -->
+
+        <section class="dashboard">
+
+            <div class="card">
+
+                <h3>Total Tasks</h3>
+
+                <span id="totalTasks">
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Completed</h3>
+
+                <span id="completedTasks">
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Pending</h3>
+
+                <span id="pendingTasks">
+
+                    0
+
+                </span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Productivity</h3>
+
+                <span id="productivity">
+
+                    0%
+
+                </span>
+
+            </div>
+
+        </section>
+
+        <!-- Search -->
+
+        <section class="search-area">
+
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input type="text"
+                       id="searchInput"
+                       placeholder="Search tasks...">
+
+            </div>
+
+            <select id="filterSelect">
+
+                <option value="all">All</option>
+
+                <option value="active">Active</option>
+
+                <option value="completed">Completed</option>
+
+                <option value="high">High Priority</option>
+
+                <option value="medium">Medium Priority</option>
+
+                <option value="low">Low Priority</option>
+
+            </select>
+
+        </section>
+
+        <!-- Progress -->
+
+        <section class="progress-section">
+
+            <div class="progress-header">
+
+                <span>Today's Progress</span>
+
+                <span id="progressText">
+
+                    0%
+
+                </span>
+
+            </div>
+
+            <div class="progress-bar">
+
+                <div id="progressFill"
+                     class="progress-fill">
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Tasks -->
+
+        <section>
+
+            <div class="section-title">
+
+                <h2>
+
+                    Your Tasks
+
+                </h2>
+
+            </div>
+
+            <div id="taskList"
+                 class="task-list">
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Floating Button -->
+
+<button id="floatingAdd"
+        class="floating-btn">
+
+    <i class="fa-solid fa-plus"></i>
+
+</button>
+
+<!-- ================= Modal ================= -->
+
+<div class="modal"
+     id="taskModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2>
+
+                New Task
+
+            </h2>
+
+            <button id="closeModal">
+
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+        </div>
+
+        <form id="taskForm">
+
+            <div class="form-group">
+
+                <label>
+
+                    Task Title
+
+                </label>
+
+                <input
+                    type="text"
+                    id="taskTitle"
+                    required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Description
+
+                </label>
+
+                <textarea
+                    id="taskDescription">
+
+                </textarea>
+
+            </div>
+
+            <div class="grid">
+
+                <div class="form-group">
+
+                    <label>
+
+                        Category
+
+                    </label>
+
+                    <select id="taskCategory">
+
+                        <option>Work</option>
+                        <option>Personal</option>
+                        <option>Study</option>
+                        <option>Fitness</option>
+                        <option>Shopping</option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+
+                        Priority
+
+                    </label>
+
+                    <select id="taskPriority">
+
+                        <option value="high">
+
+                            High
+
+                        </option>
+
+                        <option value="medium">
+
+                            Medium
+
+                        </option>
+
+                        <option value="low">
+
+                            Low
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Due Date
+
+                </label>
+
+                <input
+                    type="date"
+                    id="taskDate">
+
+            </div>
+
+            <button class="primary-btn"
+                    type="submit">
+
+                Save Task
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- Toast -->
+
+<div id="toastContainer">
+
+</div>
+
+<!-- Scripts -->
+
+<script src="js/storage.js"></script>
+
+<script src="js/utils.js"></script>
+
+<script src="js/ui.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>
